@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Salah break</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="brk">
+  <canvas id="bg"></canvas>
+  <main>
+    <p class="label" style="color:#ffffffb3" data-i18n="break.label"></p>
+    <div class="big-ar" id="ar"></div>
+    <h2 id="en"></h2>
+    <p class="hint" id="meta"></p>
+    <div class="stack">
+      <button id="prayed" class="btn" data-i18n="break.prayed"></button>
+      <button id="snooze" class="btn ghost" data-i18n="break.snooze"></button>
+      <button id="close" class="link" data-i18n="break.close"></button>
+    </div>
+    <p class="hint" data-i18n="break.hint"></p>
+  </main>
+  <script src="i18n.js"></script>
+  <script src="hijri.js"></script>
+  <script src="praytimes.js"></script>
+  <script src="cities.js"></script>
+  <script src="common.js"></script>
+  <script src="sky.js"></script>
+  <script src="scene.js"></script>
+  <script src="break.js"></script>
+</body>
+</html>

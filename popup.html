@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Salah Time</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main id="main">
+    <section class="sky" id="sky">
+      <canvas id="scene" width="340" height="230" aria-hidden="true"></canvas>
+      <header class="top">
+        <div>
+          <div id="city" class="city"></div>
+          <div id="dates" class="dates"></div>
+        </div>
+        <button id="gear" class="icon-btn" data-i18n-aria="set.title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        </button>
+      </header>
+      <span id="chip" class="sky-chip"></span>
+    </section>
+
+    <div id="content">
+      <section class="hero">
+        <p id="label" class="label"></p>
+        <h1><span id="nextName"></span><span id="nextAr" class="ar"></span></h1>
+        <div id="count" class="count">0:00:00</div>
+        <div id="win" class="win">
+          <span id="winText"></span>
+          <button id="winMark" class="chip-btn" data-i18n="win.mark" hidden></button>
+        </div>
+        <div id="bar" class="bar"><i id="barFill"></i></div>
+        <div id="jam" class="jam" hidden></div>
+      </section>
+
+      <div id="banner" class="banner" hidden></div>
+
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tabP" aria-selected="true" aria-controls="paneP" data-i18n="tab.prayers"></button>
+        <button role="tab" id="tabM" aria-selected="false" aria-controls="paneM" tabindex="-1" data-i18n="tab.more"></button>
+      </div>
+
+      <div id="paneP" role="tabpanel" aria-labelledby="tabP">
+        <ul id="list" class="list"></ul>
+        <section id="week" class="week" aria-label="This week">
+          <div id="weekBars" class="week-bars"></div>
+          <p id="weekText"></p>
+        </section>
+      </div>
+
+      <div id="paneM" role="tabpanel" aria-labelledby="tabM" hidden>
+        <section id="daysCard" class="card">
+          <h3 data-i18n="days.title"></h3>
+          <ul id="days" class="days"></ul>
+          <p class="hint" data-i18n="days.note"></p>
+        </section>
+        <section id="qazaCard" class="card">
+          <div class="card-h"><h3 data-i18n="qaza.title"></h3><span id="qazaTotal" class="pill"></span></div>
+          <div id="qazaRows"></div>
+          <p class="hint" data-i18n="qaza.hint"></p>
+        </section>
+        <section id="naflCard" class="card">
+          <h3 data-i18n="nafl.title"></h3>
+          <div id="naflRows"></div>
+        </section>
+        <section id="qibla" class="qibla" hidden>
+          <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="29" fill="none" stroke="var(--line)" stroke-width="2"/>
+            <text x="32" y="12" text-anchor="middle" font-size="8" fill="var(--mute)">N</text>
+            <g id="qArrow">
+              <line x1="32" y1="32" x2="32" y2="17" stroke="var(--amber)" stroke-width="2.5" stroke-linecap="round"/>
+              <polygon points="32,11 27.5,19 36.5,19" fill="var(--amber)"/>
+            </g>
+            <circle cx="32" cy="32" r="3" fill="var(--sand)"/>
+          </svg>
+          <div>
+            <p class="q-title" data-i18n="qibla"></p>
+            <p id="qDeg" class="q-deg"></p>
+            <p class="hint" data-i18n="qibla.hint"></p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div id="error" class="error" hidden>
+      <p data-i18n="err.text"></p>
+      <button id="retry" class="btn ghost" data-i18n="retry"></button>
+    </div>
+  </main>
+
+  <form id="settings" class="settings" hidden>
+    <h2 data-i18n="set.title"></h2>
+    <label><span data-i18n="set.lang"></span>
+      <select id="fLang"><option value="en">English</option><option value="ur">اردو</option></select>
+    </label>
+    <div class="locbox">
+      <div>
+        <div class="hint" data-i18n="set.loc"></div>
+        <div id="locName" class="locname"></div>
+        <div id="locSrc" class="hint"></div>
+      </div>
+      <button type="button" id="changeLoc" class="btn ghost" data-i18n="set.change"></button>
+    </div>
+    <label><span data-i18n="set.method"></span>
+      <select id="fMethod">
+        <option value="1" data-i18n="m.1"></option><option value="2" data-i18n="m.2"></option><option value="3" data-i18n="m.3"></option>
+        <option value="4" data-i18n="m.4"></option><option value="5" data-i18n="m.5"></option>
+      </select>
+    </label>
+    <label><span data-i18n="set.school"></span>
+      <select id="fSchool"><option value="1" data-i18n="school.1"></option><option value="0" data-i18n="school.0"></option></select>
+    </label>
+    <fieldset>
+      <legend data-i18n="set.alert"></legend>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" data-alert="Fajr"><span data-i18n="p.Fajr"></span></label>
+        <label class="chip"><input type="checkbox" data-alert="Dhuhr"><span data-i18n="p.Dhuhr"></span></label>
+        <label class="chip"><input type="checkbox" data-alert="Asr"><span data-i18n="p.Asr"></span></label>
+        <label class="chip"><input type="checkbox" data-alert="Maghrib"><span data-i18n="p.Maghrib"></span></label>
+        <label class="chip"><input type="checkbox" data-alert="Isha"><span data-i18n="p.Isha"></span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend data-i18n="set.adjust"></legend>
+      <div class="offs">
+        <label><span data-i18n="p.Fajr"></span><input type="number" data-off="Fajr" min="-30" max="30" step="1"></label>
+        <label><span data-i18n="p.Dhuhr"></span><input type="number" data-off="Dhuhr" min="-30" max="30" step="1"></label>
+        <label><span data-i18n="p.Asr"></span><input type="number" data-off="Asr" min="-30" max="30" step="1"></label>
+        <label><span data-i18n="p.Maghrib"></span><input type="number" data-off="Maghrib" min="-30" max="30" step="1"></label>
+        <label><span data-i18n="p.Isha"></span><input type="number" data-off="Isha" min="-30" max="30" step="1"></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend data-i18n="set.jamaat"></legend>
+      <div class="offs">
+        <label><span data-i18n="p.Fajr"></span><input type="text" data-jam="Fajr" placeholder="15" inputmode="text" autocomplete="off"></label>
+        <label><span data-i18n="p.Dhuhr"></span><input type="text" data-jam="Dhuhr" placeholder="1:30" autocomplete="off"></label>
+        <label><span data-i18n="p.Asr"></span><input type="text" data-jam="Asr" placeholder="" autocomplete="off"></label>
+        <label><span data-i18n="p.Maghrib"></span><input type="text" data-jam="Maghrib" placeholder="5" autocomplete="off"></label>
+        <label><span data-i18n="p.Isha"></span><input type="text" data-jam="Isha" placeholder="8:15" autocomplete="off"></label>
+      </div>
+      <p class="hint" data-i18n="set.jamaat.hint"></p>
+    </fieldset>
+    <label><span data-i18n="set.jamremind"></span>
+      <select id="fJamRemind"><option value="0" data-i18n="opt.off"></option><option value="5" data-i18n="opt.5"></option><option value="10" data-i18n="opt.10"></option><option value="15" data-i18n="opt.15"></option></select>
+    </label>
+    <label><span data-i18n="set.pre"></span>
+      <select id="fPre"><option value="0" data-i18n="opt.off"></option><option value="5" data-i18n="opt.5"></option><option value="10" data-i18n="opt.10"></option><option value="15" data-i18n="opt.15"></option><option value="30" data-i18n="opt.30"></option></select>
+    </label>
+    <label class="check"><input type="checkbox" id="fNotify"><span data-i18n="set.notify"></span></label>
+    <label class="check"><input type="checkbox" id="fAzan"><span data-i18n="set.azan"></span></label>
+    <label class="check"><input type="checkbox" id="fBreak"><span data-i18n="set.break"></span></label>
+    <label class="check"><input type="checkbox" id="fMute"><span data-i18n="set.mute"></span></label>
+    <label class="check"><input type="checkbox" id="fFast"><span data-i18n="set.fast"></span></label>
+    <label class="check"><input type="checkbox" id="fDays"><span data-i18n="set.days"></span></label>
+    <div class="azan-box">
+      <p id="azanSrc" class="hint"></p>
+      <label><span data-i18n="azan.vol"></span><input type="range" id="fVolume" min="0" max="1" step="0.05"></label>
+      <div class="row left">
+        <button type="button" id="pickAzan" class="btn ghost" data-i18n="azan.lib"></button>
+        <button type="button" id="testAzan" class="btn ghost" data-i18n="azan.test"></button>
+        <button type="button" id="stopAzan" class="btn ghost" data-i18n="azan.stop"></button>
+      </div>
+      <p id="testMsg" class="hint" role="status"></p>
+    </div>
+    <label class="check"><input type="checkbox" id="fHour12"><span data-i18n="set.hour12"></span></label>
+    <div class="row">
+      <button type="button" id="cancel" class="btn ghost" data-i18n="set.cancel"></button>
+      <button type="submit" class="btn" data-i18n="set.save"></button>
+    </div>
+  </form>
+
+  <script src="i18n.js"></script>
+  <script src="hijri.js"></script>
+  <script src="praytimes.js"></script>
+  <script src="cities.js"></script>
+  <script src="common.js"></script>
+  <script src="sky.js"></script>
+  <script src="scene.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Salah Time</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="page">
+  <h1 data-i18n="opt.title"></h1>
+
+  <section class="card">
+    <h2 data-i18n="loc.title"></h2>
+    <p class="hint" data-i18n="loc.intro"></p>
+    <p id="locCur" class="locname"></p>
+    <div class="selrow">
+      <input id="cityIn" list="cityList" data-i18n-ph="loc.placeholder" autocomplete="off">
+      <datalist id="cityList"></datalist>
+      <button id="cityUse" class="btn" type="button" data-i18n="loc.use"></button>
+    </div>
+    <div class="row left"><button id="gps" class="btn ghost" type="button" data-i18n="loc.gps"></button></div>
+    <details>
+      <summary data-i18n="loc.manual"></summary>
+      <div class="manual">
+        <label class="sel"><span data-i18n="loc.name"></span><input id="mName" autocomplete="off"></label>
+        <label class="sel"><span data-i18n="loc.lat"></span><input id="mLat" inputmode="decimal" autocomplete="off"></label>
+        <label class="sel"><span data-i18n="loc.lng"></span><input id="mLng" inputmode="decimal" autocomplete="off"></label>
+        <button id="mSave" class="btn ghost" type="button" data-i18n="loc.save"></button>
+      </div>
+    </details>
+    <p id="locMsg" class="hint" role="status"></p>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="src.title"></h2>
+    <label class="check"><input type="radio" name="src" value="offline"><span data-i18n="src.offline"></span></label>
+    <label class="check"><input type="radio" name="src" value="online"><span data-i18n="src.online"></span></label>
+    <h2 data-i18n="hijri.title"></h2>
+    <p class="hint" data-i18n="hijri.hint"></p>
+    <select id="hAdj">
+      <option value="0" data-i18n="hadj.0"></option><option value="1" data-i18n="hadj.1"></option><option value="-1" data-i18n="hadj.-1"></option>
+      <option value="2" data-i18n="hadj.2"></option><option value="-2" data-i18n="hadj.-2"></option>
+    </select>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="lib.title"></h2>
+    <p class="hint" data-i18n="lib.intro"></p>
+    <ul id="lib" class="lib"></ul>
+    <div class="row left">
+      <label class="btn" tabindex="0" id="pickLabel"><span data-i18n="lib.add"></span><input type="file" id="file" accept="audio/*" multiple></label>
+      <button class="btn ghost" id="stop" type="button" data-i18n="lib.stop"></button>
+    </div>
+    <p id="msg" class="hint" role="status" data-i18n="lib.limits"></p>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="lib.which"></h2>
+    <label class="sel"><span data-i18n="lib.all"></span><span class="selrow"><select id="selDefault"></select><button class="btn ghost" id="prevDefault" type="button" data-i18n="lib.preview"></button></span></label>
+    <label class="sel"><span data-i18n="lib.fajr"></span><span class="selrow"><select id="selFajr"></select><button class="btn ghost" id="prevFajr" type="button" data-i18n="lib.preview"></button></span></label>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="lib.find"></h2>
+    <p class="hint" data-i18n="lib.find.text"></p>
+    <div class="links">
+      <a href="https://freesound.org/search/?q=adhan" target="_blank" rel="noopener" data-i18n="lib.search"></a>
+    </div>
+  </section>
+
+  <script src="i18n.js"></script>
+  <script src="hijri.js"></script>
+  <script src="praytimes.js"></script>
+  <script src="cities.js"></script>
+  <script src="common.js"></script>
+  <script src="audio.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

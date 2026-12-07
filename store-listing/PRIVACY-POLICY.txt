@@ -1,0 +1,20 @@
+SALAH TIME: PRIVACY POLICY
+
+Last updated: December 2026
+
+Short version: Salah Time does not collect, sell or share your data. By default, nothing leaves your device.
+
+What the extension stores, and where
+- Your settings (city, calculation method, language, reminders and similar) are stored in your browser's extension storage. If you are signed in to your browser's sync, the browser may sync these settings between your devices.
+- Your prayer log, qaza counts and azan audio files are stored only on your device.
+- Your location (latitude and longitude) is stored in your browser's extension storage. You can pick a city from a built-in list, enter coordinates yourself, or press "Use my location". Your browser asks for permission at that moment, and the coordinates are used only to calculate prayer times on your device.
+
+What the extension sends over the internet
+- By default: nothing. Prayer times are calculated on your device.
+- Only if you choose the optional online mode: the city and country you entered are sent to the Aladhan prayer times service (api.aladhan.com) to download prayer times. Their privacy policy applies to that request.
+
+What the extension does not do
+- No accounts, no analytics, no advertising, no tracking, and no remote code.
+
+Contact
+mf048879@gmail.com

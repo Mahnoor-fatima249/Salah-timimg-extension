@@ -1,0 +1,65 @@
+SALAH TIME: STORE LISTING TEXT
+==============================
+
+Name
+----
+Salah Time: Prayer Times & Azan
+
+Short description (max 132 characters)
+--------------------------------------
+Prayer times that work offline, in English and Urdu, with azan, jamaat times, a qaza tracker and a sky that follows your day.
+
+Detailed description
+--------------------
+Salah Time shows the five daily prayers for your city, counts down to the next one on the toolbar icon, and looks like the sky outside. Prayer times are calculated on your device, so it works without internet.
+
+PRAYER TIMES THAT WORK OFFLINE
+Pick your city (more than a hundred cities are built in, including many in Pakistan) or use your location. Choose your calculation method and Asr school (Hanafi or Shafi), and adjust each prayer by a few minutes to match your local mosque.
+
+URDU AND ENGLISH
+A full right-to-left Urdu interface, with Urdu prayer names, dates, Hijri months and notifications.
+
+A SKY THAT FOLLOWS YOUR DAY
+The top of the popup is a scene that matches the real prayer times for your city: first light at Fajr, bright sky at Dhuhr, golden light at Asr, sunset at Maghrib, and stars and the moon at night. The moon shows its real phase.
+
+KNOW HOW MUCH TIME YOU HAVE
+See the next prayer, a live countdown, and how long the current prayer window stays open.
+
+JAMAAT TIMES
+Enter your mosque's jamaat for each prayer (minutes after azan, or a fixed time) and get a reminder before it.
+
+A CALM SALAH BREAK
+At prayer time a quiet window opens with the real sky for that moment. Mark the prayer done, snooze for 10 minutes, or close it. You can also mute playing tabs for a few minutes.
+
+AZAN AND REMINDERS
+Add your own azan recordings, choose a different one for Fajr, or use a built-in tone. Get an optional reminder before each prayer, and choose which prayers alert you.
+
+TRACK YOUR PRAYERS
+Tick off each prayer, see your week at a glance, and keep a gentle streak. Send a missed prayer to your qaza counter and tick it off when you make it up.
+
+ISLAMIC DAYS AND RAMADAN
+Coming Islamic days (Ashura, Shab-e-Meraj, Shab-e-Barat, Ramadan, Laylat al-Qadr, Eid), Sunnah fasting reminders, and Sehri and Iftar times in Ramadan. Jumu'ah is shown on Fridays.
+
+VOLUNTARY PRAYERS
+Optional reminders for Tahajjud (last third of the night), Ishraq and Chasht.
+
+AND
+- Qibla direction for your city
+- 12 or 24 hour clock
+
+Notes: Hijri dates depend on moon sighting, so you can shift them by a day or two. The built-in sounds are simple tones. To hear an azan, add an audio file you are allowed to use in the Azan library.
+
+Permissions, in plain words
+---------------------------
+storage / unlimitedStorage : save your settings, prayer log and azan files on your device
+alarms                     : wake up at prayer times and update the toolbar countdown
+notifications              : show prayer time notifications
+offscreen (Chrome, Edge)   : play the azan sound in the background
+geolocation (optional)     : only if you press "Use my location"; asked at that moment
+api.aladhan.com            : only if you choose the optional online mode
+
+Images in the "screenshots" folder
+----------------------------------
+01 to 06 are 1280x800 (the Chrome Web Store allows 5; Edge and Firefox allow more).
+promo-small-440x280.png is the small promo tile.
+The screenshots use sample data (Gujrat, Pakistan, 6 December 2026).
